@@ -1,16 +1,253 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amigo Secreto de Natal</title><style>
-:root{color-scheme:dark;--bg:#101a17;--panel:#1b2b25;--gold:#f2c66d;--cream:#fff3d8;--muted:#c7d2ca;--blue:#477f91;--green:#3f9b70}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#254638 0,transparent 34%),radial-gradient(circle at 90% 90%,#203d50 0,transparent 32%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--cream)}
-.card{width:min(100%,520px);background:linear-gradient(155deg,#21372e,#17241f);border:1px solid #587262;border-radius:24px;padding:clamp(24px,6vw,42px);box-shadow:0 24px 70px #0008;text-align:center}
-.kicker{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}.tree{font-size:2.8rem;margin:8px 0}.card h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,2.8rem);line-height:1.08;margin:10px 0 14px;color:#ffe3a2}.intro{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:390px}.notice{background:#101b17;border:1px solid #40584a;border-radius:16px;padding:17px;text-align:left;line-height:1.6;color:#f4ead5}.notice strong{color:var(--gold)}.btn{width:100%;border:0;border-radius:14px;padding:16px 18px;margin-top:22px;background:linear-gradient(100deg,#286b68,#438c83);color:white;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px #0005}.btn:hover{filter:brightness(1.1)}.result{display:none;margin-top:22px;padding:22px 16px;border:1px dashed var(--gold);border-radius:16px;background:#122019}.result.show{display:block}.result small{display:block;color:var(--muted);margin-bottom:8px}.name{font-family:Georgia,serif;font-size:2rem;font-weight:800;color:#ffe3a2}.foot{color:#aebdb2;font-size:.8rem;margin-top:22px}
-.hidden{display:none!important}</style></head><body><main class="card"><div class="kicker">🎄 Edição especial de Natal</div><div class="tree">🎅🏻🎁</div><h1>Ho, ho, ho…<br>tem presente vindo aí!</h1><p class="intro">Você recebeu um convite especial para o Amigo Secreto de Natal!</p><section class="notice"><strong>📣 AVISO IMPORTANTE DO POLO NORTE</strong><br>Você foi oficialmente convocado para o Amigo Secreto!<br><br>💰 <strong>Valor do presente:</strong> R$ 40,00. Não vale dar uma Ferrari de brinquedo dizendo que é importada, nem embrulhar um pacote de arroz. 😂<br><br>🤫 <strong>Segredo absoluto:</strong> nada de pistas, indiretas ou perguntas do tipo “você gosta de ganhar meia?”. Papai Noel está de olho!<br><br>🎁 A revelação será em <strong>24/12, antes da ceia</strong>. Até lá, disfarce bem e treine sua cara de surpresa!</section><div id="invalid" class="result show hidden"><div class="name">Link inválido</div><p>Peça à pessoa que organizou o sorteio um novo link.</p></div><button class="btn" id="reveal">Revelar meu amigo secreto</button><section class="result" id="result"><small>🥁 Rufem os tambores…</small><div class="name" id="winner"></div><p>Agora você já sabe: boca fechada não entra mosquito — e também não estraga amigo secreto! 🤐</p></section><div class="foot">Sorteio oficial • 24/12/2026 • Não compartilhe este link com outras pessoas.</div></main><script>const results={
-"63iF0f4jtgQIuKz7X3nSvCP6":"Angelo",
-"iSeR63Hh2n2SMfCvBghZVqHZ":"Guilherme",
-"pigC2GqrWDtKuJ287wRWFVDR":"Gustavo",
-"U67ilVomH0zu8gNZogFKFxN1":"Adriana",
-"TUdfwq8ZEKy7rFb1x58oi5tk":"Roseni",
-"t4Inmh05Ovzz1SSMfjZfoS_b":"Rafaela",
-"8aVNgBLGTq7rzdkLGpalS8La":"Rafael",
-"qXdwDSYsiEt_Z5zose5cc2eP":"Joseane",
-"31d75NVBkm9r4xMABauQXnyd":"Adroaldo"
-};const token=new URLSearchParams(location.search).get('id');const winner=results[token];const button=document.getElementById('reveal');if(!winner){button.classList.add('hidden');document.getElementById('invalid').classList.remove('hidden')}else{button.addEventListener('click',()=>{document.getElementById('winner').textContent=winner;document.getElementById('result').classList.add('show');button.textContent='Nome revelado! 🎉';button.disabled=true})}</script></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto de Natal</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#101a17;
+  --gold:#f2c66d;
+  --cream:#fff3d8;
+  --muted:#c7d2ca;
+}
+
+* { box-sizing:border-box }
+
+body {
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:
+    radial-gradient(circle at 15% 10%,#254638 0,transparent 34%),
+    radial-gradient(circle at 90% 90%,#203d50 0,transparent 32%),
+    var(--bg);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--cream);
+}
+
+.card {
+  width:min(100%,520px);
+  background:linear-gradient(155deg,#21372e,#17241f);
+  border:1px solid #587262;
+  border-radius:24px;
+  padding:clamp(24px,6vw,42px);
+  box-shadow:0 24px 70px #0008;
+  text-align:center;
+}
+
+.kicker {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:.78rem;
+}
+
+.tree { font-size:2.8rem; margin:8px 0 }
+
+h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(2rem,7vw,2.8rem);
+  line-height:1.08;
+  margin:10px 0 14px;
+  color:#ffe3a2;
+}
+
+.intro {
+  color:var(--muted);
+  line-height:1.65;
+  margin:0 auto 22px;
+  max-width:390px;
+}
+
+.notice {
+  background:#101b17;
+  border:1px solid #40584a;
+  border-radius:16px;
+  padding:17px;
+  text-align:left;
+  line-height:1.6;
+  color:#f4ead5;
+}
+
+.notice strong { color:var(--gold) }
+
+.btn {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:16px 18px;
+  margin-top:22px;
+  background:linear-gradient(100deg,#286b68,#438c83);
+  color:white;
+  font-size:1.05rem;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 22px #0005;
+}
+
+.btn:hover { filter:brightness(1.1) }
+
+.result {
+  display:none;
+  margin-top:22px;
+  padding:22px 16px;
+  border:1px dashed var(--gold);
+  border-radius:16px;
+  background:#122019;
+}
+
+.result.show { display:block }
+
+.result small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.name {
+  font-family:Georgia,serif;
+  font-size:2rem;
+  font-weight:800;
+  color:#ffe3a2;
+}
+
+.foot {
+  color:#aebdb2;
+  font-size:.8rem;
+  margin-top:22px;
+}
+
+.hidden { display:none!important }
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <div class="kicker">🎄 Edição especial de Natal</div>
+
+  <div class="tree">🎅🏻🎁</div>
+
+  <h1>
+    Ho, ho, ho…<br>
+    tem presente vindo aí!
+  </h1>
+
+  <p class="intro">
+    Você recebeu um convite especial para o Amigo Secreto de Natal!
+  </p>
+
+  <section class="notice">
+
+    <strong>📣 AVISO IMPORTANTE DO POLO NORTE</strong>
+    <br>
+    Você foi oficialmente convocado para o Amigo Secreto!
+
+    <br><br>
+
+    💰 <strong>Valor do presente:</strong>
+    R$ 40,00. Não vale dar uma Ferrari de brinquedo dizendo que é importada, nem embrulhar um pacote de arroz. 😂
+
+    <br><br>
+
+    🤫 <strong>Segredo absoluto:</strong>
+    nada de pistas, indiretas ou perguntas do tipo “você gosta de ganhar meia?”. Papai Noel está de olho!
+
+    <br><br>
+
+    🎁 A revelação será em <strong>24/12, antes da ceia</strong>.
+    Até lá, disfarce bem e treine sua cara de surpresa!
+
+  </section>
+
+  <div id="invalid" class="result show hidden">
+    <div class="name">Link inválido</div>
+    <p>Peça à pessoa que organizou o sorteio um novo link.</p>
+  </div>
+
+  <button class="btn" id="reveal">
+    Revelar meu amigo secreto
+  </button>
+
+  <section class="result" id="result">
+
+    <small>🥁 Rufem os tambores…</small>
+
+    <div class="name" id="winner"></div>
+
+    <p>
+      Agora você já sabe: boca fechada não entra mosquito —
+      e também não estraga amigo secreto! 🤐
+    </p>
+
+  </section>
+
+  <div class="foot">
+    Sorteio oficial • 24/12/2026 • Não compartilhe este link com outras pessoas.
+  </div>
+
+</main>
+
+<script>
+
+// Resultados codificados em caracteres.
+// A ordem dos participantes e seus tokens permanece inalterada.
+
+const results = {
+  "63iF0f4jtgQIuKz7X3nSvCP6":[82,97,102,97,101,108,97],
+  "iSeR63Hh2n2SMfCvBghZVqHZ":[65,100,114,105,97,110,97],
+  "pigC2GqrWDtKuJ287wRWFVDR":[71,117,115,116,97,118,111],
+  "U67ilVomH0zu8gNZogFKFxN1":[82,97,102,97,101,108],
+  "TUdfwq8ZEKy7rFb1x58oi5tk":[71,117,105,108,104,101,114,109,101],
+  "t4Inmh05Ovzz1SSMfjZfoS_b":[74,111,115,101,97,110,101],
+  "8aVNgBLGTq7rzdkLGpalS8La":[65,100,114,111,97,108,100,111],
+  "qXdwDSYsiEt_Z5zose5cc2eP":[65,110,103,101,108,111],
+  "31d75NVBkm9r4xMABauQXnyd":[82,111,115,101,110,105]
+};
+
+const token = new URLSearchParams(location.search).get('id');
+
+const encodedWinner = results[token];
+
+const winner = encodedWinner
+  ? String.fromCharCode(...encodedWinner)
+  : null;
+
+const button = document.getElementById('reveal');
+
+if (!winner) {
+
+  button.classList.add('hidden');
+
+  document.getElementById('invalid')
+    .classList.remove('hidden');
+
+} else {
+
+  button.addEventListener('click', () => {
+
+    document.getElementById('winner').textContent = winner;
+
+    document.getElementById('result')
+      .classList.add('show');
+
+    button.textContent = 'Nome revelado! 🎉';
+
+    button.disabled = true;
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
